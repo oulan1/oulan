@@ -258,13 +258,13 @@
     .tg-channel   { grid-column: 1 / 3; grid-row: 2 / 4; }
     .tg-dm        { grid-column: 3 / 4; grid-row: 2 / 3; }
     .github       { grid-column: 3 / 4; grid-row: 3 / 4; }
-    .vk           { grid-column: 1 / 2; grid-row: 4 / 5; }
+    .ouvpn        { grid-column: 1 / 2; grid-row: 4 / 5; }
     .steam        { grid-column: 2 / 4; grid-row: 4 / 5; }
     .discord      { grid-column: 1 / 3; grid-row: 5 / 6; }
     .tiktok       { grid-column: 3 / 4; grid-row: 5 / 6; }
-    .donate       { grid-column: 1 / 2; grid-row: 6 / 7; }
-    .achievements { grid-column: 2 / 3; grid-row: 6 / 7; }
-    .music        { grid-column: 3 / 4; grid-row: 6 / 7; }
+    .ouroute      { grid-column: 1 / 2; grid-row: 6 / 7; }
+    .ouchess      { grid-column: 2 / 3; grid-row: 6 / 7; }
+    .oumusic      { grid-column: 3 / 4; grid-row: 6 / 7; }
 
     @media (max-width: 520px) {
       #glass-root {
@@ -326,10 +326,10 @@
       <div class="card-label">GitHub</div>
     </a>
 
-    <a class="glass-card vk" href="#">
-      <div class="card-photo" data-src="#"></div>
-      <div class="card-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Antu_security-high.svg/1024px-Antu_security-high.svg.png" style="width:20px;height:20px" loading="lazy"></div>
-      <div class="card-label">Last posts</div>
+    <a class="glass-card ouvpn" href="https://oulan1.github.io/ouVPN/">
+      <div class="card-photo" data-src=""></div>
+      <div class="card-icon"><img src="https://i.ibb.co/4ZggD9Jz/30650.jpg" style="width:18px;height:18px;border-radius:4px" loading="lazy" alt="ouVPN"></div>
+      <div class="card-label">ouVPN</div>
     </a>
 
     <a class="glass-card steam" href="https://steamcommunity.com/id/oulan1/">
@@ -350,22 +350,22 @@
       <div class="card-label">TikTok</div>
     </a>
 
-    <a class="glass-card donate" href="#">
-      <div class="card-photo" data-src="#"></div>
-      <div class="card-icon"><img src="https://changelly.com/blog/wp-content/uploads/2024/06/toncoin-ton-logo.png" style="width:18px;height:18px" loading="lazy"></div>
-      <div class="card-label">Donate</div>
+    <a class="glass-card ouroute" href="https://github.com/oulan1/ouRoute">
+      <div class="card-photo" data-src=""></div>
+      <div class="card-icon"><img src="https://raw.githubusercontent.com/oulan1/ouRoute/main/assets/ouRoute.svg" style="width:18px;height:18px;border-radius:4px" loading="lazy" alt="ouRoute"></div>
+      <div class="card-label">ouRoute</div>
     </a>
 
-    <a class="glass-card achievements" href="#">
-      <div class="card-photo" data-src="#"></div>
-      <div class="card-icon"><img src="#" style="width:20px;height:14px" loading="lazy"></div>
-      <div class="card-label">Achievements</div>
+    <a class="glass-card ouchess" href="https://oulan1.github.io/ouchess/">
+      <div class="card-photo" data-src=""></div>
+      <div class="card-icon"><img src="https://github.com/oulan1/ouchess/blob/main/512.png?raw=true" style="width:18px;height:18px;border-radius:4px" loading="lazy" alt="ouChess"></div>
+      <div class="card-label">ouChess</div>
     </a>
 
-    <a class="glass-card music" href="#">
-      <div class="card-photo" data-src="#"></div>
-      <div class="card-icon"><img src="#" style="width:18px;height:18px" loading="lazy"></div>
-      <div class="card-label">Music</div>
+    <a class="glass-card oumusic" href="https://oulan1.github.io/ouMusic/">
+      <div class="card-photo" data-src=""></div>
+      <div class="card-icon"><img src="https://github.com/oulan1/ouMusic/blob/main/assets/oumusic.png?raw=true" style="width:18px;height:18px;border-radius:4px" loading="lazy" alt="ouMusic"></div>
+      <div class="card-label">ouMusic</div>
     </a>
   </div>
 
@@ -495,15 +495,25 @@
 
     // 4. Умный прогресс-бар и фоновый кэш всех картинок (мгновенное открытие без лагов)
     const loaderBar = document.getElementById('top-loader');
-    const photoDoms = document.querySelectorAll('.card-photo');
+    const photoDoms = Array.from(document.querySelectorAll('.card-photo')).filter(el => {
+      const src = el.dataset.src;
+      return src && src !== '#';
+    });
     const totalPhotos = photoDoms.length;
     let loadedCount = 0;
 
     loaderBar.style.width = '20%';
 
+    if (totalPhotos === 0) {
+      loaderBar.style.width = '100%';
+      setTimeout(() => {
+        loaderBar.style.opacity = '0';
+        setTimeout(() => loaderBar.remove(), 500);
+      }, 200);
+    }
+
     photoDoms.forEach(photoEl => {
       const src = photoEl.dataset.src;
-      if (!src) return;
 
       const img = new Image();
       img.src = src;
